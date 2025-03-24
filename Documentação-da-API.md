@@ -104,7 +104,7 @@ Caso a conta já estiver desativada é retornado código 400 com a informação 
 data - object - Sempre vazio nesse endpoint
 message - string - Mensagem indicando que a conta foi inativada caso status 200, senão indica o problema
 
-##GetAccount - GET
+## GetAccount - GET
 
 **Objetivo**: Retornar a lista das contas filtradas ou não. As contas podem ser filtradas por nome ou documento, ou pelos dois, ou simplesmente listar todas as contas ao não informar filtro.
 
