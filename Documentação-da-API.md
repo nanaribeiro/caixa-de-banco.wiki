@@ -159,7 +159,7 @@ Retorna a lista das contas com o filtro informado.
 
 ## TransferTransaction - POST
 
-*Objetivo*: Realizar transferência de valores entre contas.
+*Objetivo*: Realizar transferência de valores entre contas. Ao fazer uma transferência é feita a gravação tabela de histórico de transações.
 
 *Requisição*:
 
