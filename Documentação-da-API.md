@@ -1,6 +1,6 @@
 # Rest API
 A API Caixa de Banco, permite a criação, listagem e inativação de contas bancárias e transferência entre contas.
-## CreateBankAccount
+## CreateBankAccount - POST
 **Objetivo**: Criação de conta bancária informando o nome e documento da pessoa.
 
 **Requisição**:
@@ -80,3 +80,26 @@ data - object - Dados referentes ao erro
 
 message - string - Mensagem explicando o problema
 
+## DeactivateBankAccount - PATCH
+**Objetivo**:
+Desativar uma conta bancária. A desativação é gravada na tabela de histórico da conta para conferência juntamente com o nome do usuário que solicitou a desativação.
+
+**Requisição**:
+
+A requisição é feita por query parameter (colocando o ? após a url e o nome do parâmetro = valor). O valor a ser informado é a string document, referente ao documento do dono da conta.
+
+Exemplo: https://localhost:8000/deactivatebankaccount?document=96258946402
+
+**Validações**:
+
+Caso a conta já estiver desativada é retornado código 400 com a informação de que já está desativada
+
+**Retorno**:
+
+`{
+  "data": null,
+  "message": "Conta inativada com sucesso!"
+}`
+
+data - object - Sempre vazio nesse endpoint
+message - string - Mensagem indicando que a conta foi inativada caso status 200, senão indica o problema
