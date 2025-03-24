@@ -103,3 +103,56 @@ Caso a conta já estiver desativada é retornado código 400 com a informação 
 
 data - object - Sempre vazio nesse endpoint
 message - string - Mensagem indicando que a conta foi inativada caso status 200, senão indica o problema
+
+##GetAccount - GET
+
+**Objetivo**: Retornar a lista das contas filtradas ou não. As contas podem ser filtradas por nome ou documento, ou pelos dois, ou simplesmente listar todas as contas ao não informar filtro.
+
+**Requisição**: 
+
+É feita por query parameter. Exemplos válidos:
+
+https://localhost:8000/getaccount
+
+https://localhost:8000/getaccount?document=96258946402
+
+https://localhost:8000/getaccount?name=maria
+
+https://localhost:8000/getaccount?name=maria?document=96258946402
+
+**Retorno**:
+
+JSON:
+
+`{
+  "currentPage": 1,
+  "totalPages": 1,
+  "pageSize": 25,
+  "totalCount": 3,
+  "data": [
+    {
+      "name": "Luzia Stefany Elza Gonçalves",
+      "document": "96258946402",
+      "balance": 1000,
+      "openedAt": "2025-03-23T01:33:39.2166667",
+      "status": false
+    },
+    {
+      "name": "string",
+      "document": "string",
+      "balance": 1000,
+      "openedAt": "2025-03-24T19:15:52.2833333",
+      "status": true
+    },
+    {
+      "name": "string",
+      "document": "ddd",
+      "balance": 1000,
+      "openedAt": "2025-03-24T19:32:52.04",
+      "status": false
+    }
+  ],
+  "message": null
+}`
+
+Retorna a lista das contas com o filtro informado.
