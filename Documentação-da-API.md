@@ -156,3 +156,42 @@ JSON:
 }`
 
 Retorna a lista das contas com o filtro informado.
+
+## TransferTransaction - POST
+
+*Objetivo*: Realizar transferência de valores entre contas.
+
+*Requisição*:
+
+JSON:
+
+`{
+  "originAccountNumber": "string",
+  "destinationAccountNumber": "string",
+  "value": 0
+}`
+
+originAccountNumber - string - Número da conta de origem
+
+destinationAccountNumber - string - Número da conta de destino
+
+value - decimal - Valor da transferência
+
+*Validações*:
+Caso a conta de origem ou de destino não exista é retornado código 404 informando que a conta não foi encontrada.
+
+Caso a conta de destino ou origem esteja desativada é retornado o código 400 informando que a conta está desativada.
+
+Caso o saldo da conta de origem seja menor do que o valor da transferência é retornado o código 400 informando que o saldo é insuficiente.
+
+*Retorno*:
+
+JSON:
+
+`{
+  "data": null,
+  "message": "Transferência feita com sucesso!"
+}`
+
+data - object - Como não tem dados a retornar, será nulo o valor
+message - string - Resposta do processamento, se deu tudo certo, ou se aconteceu algum erro.
